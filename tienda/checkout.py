@@ -1,4 +1,4 @@
-from tienda.cupones import CuponYaUsadoError  # noqa: F401
+from tienda.cupones import CuponYaUsadoError
 
 
 def finalizar_compra(carrito, pasarela, repo, tarjeta):
@@ -36,4 +36,9 @@ def finalizar_compra_con_cupon(carrito, pasarela, repo_pedidos, repo_cupones,
     Sus tests los escribes en tests/unit/test_checkout_cupones.py (con Mock)
     y en tests/integration/test_compra_con_cupon.py (con SQLite real).
     """
-    raise NotImplementedError("TODO 4.1: implementa finalizar_compra_con_cupon")
+    if carrito.cupon is not None and repo_cupones.esta_usado(carrito.cupon, email):
+        raise CuponYaUsadoError(f"{email} ya ha usado el cupón {carrito.cupon}")
+    id_pedido = finalizar_compra(carrito, pasarela, repo_pedidos, tarjeta)
+    if carrito.cupon is not None:
+        repo_cupones.marcar_usado(carrito.cupon, email)
+    return id_pedido

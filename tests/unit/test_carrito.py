@@ -18,11 +18,7 @@ def test_cantidad_negativa_lanza_error(carrito):
         carrito.agregar("cable", 5.0, cantidad=-1)
 
 
-# TODO 2.11 (último del paso 2): este es el test que dejamos pendiente en la
-# masterclass. Cuando aplicar_cupon funcione:
-#   1. Borra el decorador @pytest.mark.skip.
-#   2. Sustituye el `...` por: aplica "BIENVENIDA10" a carrito_lleno y
-#      comprueba que el total es 108.0.
-@pytest.mark.skip(reason="Pendiente: cupones aún no implementados")
+# SOLUCIÓN 2.11: el test que quedó pendiente en la masterclass, ya sin skip.
 def test_aplicar_cupon(carrito_lleno):
-    ...
+    carrito_lleno.aplicar_cupon("BIENVENIDA10")
+    assert carrito_lleno.total() == 108.0

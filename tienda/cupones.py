@@ -60,7 +60,7 @@ def normalizar_codigo(codigo: str) -> str:
 
     Pista: los strings de Python tienen los métodos .strip() y .upper().
     """
-    raise NotImplementedError("TODO 1.1: implementa normalizar_codigo")
+    return codigo.strip().upper()
 
 
 def buscar_descuento(codigo: str) -> int:
@@ -79,7 +79,10 @@ def buscar_descuento(codigo: str) -> int:
 
     Pista: para lanzar el error ->  raise CuponInvalidoError(f"El cupón {codigo} no existe")
     """
-    raise NotImplementedError("TODO 1.2: implementa buscar_descuento")
+    codigo = normalizar_codigo(codigo)
+    if codigo not in CUPONES:
+        raise CuponInvalidoError(f"El cupón {codigo} no existe")
+    return CUPONES[codigo]
 
 
 def comprobar_importe_minimo(codigo: str, importe: float) -> None:
@@ -96,4 +99,8 @@ def comprobar_importe_minimo(codigo: str, importe: float) -> None:
 
     Pista: IMPORTE_MINIMO.get(codigo_normalizado, 0)
     """
-    raise NotImplementedError("BONUS B.1: implementa comprobar_importe_minimo")
+    codigo = normalizar_codigo(codigo)
+    minimo = IMPORTE_MINIMO.get(codigo, 0)
+    if importe < minimo:
+        raise ImporteMinimoError(
+            f"El cupón {codigo} requiere un mínimo de {minimo} €")

@@ -1,4 +1,9 @@
-from tienda.cupones import CuponYaAplicadoError, buscar_descuento, normalizar_codigo  # noqa: F401
+from tienda.cupones import (
+    CuponYaAplicadoError,
+    buscar_descuento,
+    comprobar_importe_minimo,
+    normalizar_codigo,
+)
 from tienda.precios import aplicar_descuento
 
 
@@ -46,7 +51,11 @@ class Carrito:
         llama a comprobar_importe_minimo(codigo, self.subtotal()).
         Tendrás que importarla arriba desde tienda.cupones.
         """
-        raise NotImplementedError("TODO 2.1: implementa aplicar_cupon")
+        if self.cupon is not None:
+            raise CuponYaAplicadoError("El carrito ya tiene un cupón aplicado")
+        buscar_descuento(codigo)
+        comprobar_importe_minimo(codigo, self.subtotal())  # BONUS B.2
+        self.cupon = normalizar_codigo(codigo)
 
     def quitar_cupon(self):
         """Quita el cupón del carrito.
@@ -54,7 +63,7 @@ class Carrito:
         TODO 2.3
         Vuelve a dejar self.cupon a None. Una línea.
         """
-        raise NotImplementedError("TODO 2.3: implementa quitar_cupon")
+        self.cupon = None
 
     def total(self, descuento=0):
         """Total a pagar.
@@ -74,4 +83,6 @@ class Carrito:
         Cuidado: los tests que ya existen (tests/unit/test_carrito.py)
         tienen que seguir pasando.
         """
+        if self.cupon is not None and descuento == 0:
+            descuento = buscar_descuento(self.cupon)
         return aplicar_descuento(self.subtotal(), descuento)

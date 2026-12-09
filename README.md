@@ -1,5 +1,8 @@
 # Reto práctico · Testing con Pytest: cupones de descuento
 
+> ✅ **Rama `solucion`**: aquí está el reto resuelto, incluidos los bonus.
+> Con todo implementado: `pytest` → 61 passed · `pytest -m aceptacion` → 21 passed.
+
 Reto final de la masterclass **“Testing con Pytest: tests unitarios y de integración”**.
 
 Seguimos con la tienda online de Ana. Después del susto del viernes, la tienda

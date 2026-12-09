@@ -41,7 +41,10 @@ class RepositorioCupones:
         Si se marca dos veces el mismo (codigo, email), SQLite lanzará
         sqlite3.IntegrityError. Es lo que queremos: no hace falta capturarlo.
         """
-        raise NotImplementedError("TODO 3.1: implementa marcar_usado")
+        self.conn.execute(
+            "INSERT INTO cupones_usados (codigo, email) VALUES (?, ?)",
+            (codigo, email))
+        self.conn.commit()
 
     def esta_usado(self, codigo, email):
         """Devuelve True si `email` ya usó el cupón `codigo`, si no False.
@@ -55,7 +58,10 @@ class RepositorioCupones:
 
         fetchone() devuelve None si no hay ninguna fila.
         """
-        raise NotImplementedError("TODO 3.2: implementa esta_usado")
+        fila = self.conn.execute(
+            "SELECT 1 FROM cupones_usados WHERE codigo = ? AND email = ?",
+            (codigo, email)).fetchone()
+        return fila is not None
 
     def contar_usos(self, codigo):
         """BONUS B.4: cuántos clientes distintos han usado el cupón.
@@ -63,4 +69,6 @@ class RepositorioCupones:
         Pista: "SELECT COUNT(*) FROM cupones_usados WHERE codigo = ?"
         y quédate con el primer elemento de fetchone().
         """
-        raise NotImplementedError("BONUS B.4: implementa contar_usos")
+        return self.conn.execute(
+            "SELECT COUNT(*) FROM cupones_usados WHERE codigo = ?",
+            (codigo,)).fetchone()[0]
