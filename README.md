@@ -70,7 +70,7 @@ grep -rn "TODO" tienda tests
 ```bash
 pytest -v                                         # todo verde, sin "s"
 pytest -m integracion -v                          # solo integración
-pytest -m "not integracion"                       # solo unitarios (rápidos)
+pytest tests/unit                                 # solo unitarios (rápidos)
 pytest --cov=tienda --cov-report=term-missing     # cobertura
 pytest -m aceptacion -v                           # corrección final del reto
 ```
