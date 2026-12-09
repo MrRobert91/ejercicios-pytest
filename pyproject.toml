@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Los tests de aceptación (corrección final) no se ejecutan por defecto.
+# Lánzalos al terminar con:  pytest -m aceptacion
+addopts = ["-m", "not aceptacion"]
+markers = [
+    "integracion: tests que tocan BD o recursos reales",
+    "aceptacion: tests de corrección final del reto",
+]
